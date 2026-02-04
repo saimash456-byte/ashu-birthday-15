@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ashu ❤️</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  background: linear-gradient(#ff9a9e, #fbc2eb);
+  overflow-x: hidden;
+  color: white;
+}
+
+/* Slide container */
+.slide {
+  display: none;
+  padding: 20px;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Button styling */
+button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* Heart animation */
+#heart {
+  font-size: 100px;
+  animation: pulse 1s infinite;
+  cursor: pointer;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* Input field */
+input {
+  padding: 10px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+
+/* Balloons */
+#balloons img {
+  width: 60px;
+  position: absolute;
+  top: 100%;
+  animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+  0% { top: 100%; }
+  100% { top: -15%; }
+}
+
+/* Stars effect */
+.star {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite;
+}
+@keyframes twinkle {
+  0%,100% {opacity:0.2;}
+  50% {opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Heart -->
+<div class="slide" id="slide1" style="display:block;">
+  <div id="heart">❤️</div>
+  <p>Tap the heart to start 💖</p>
+</div>
+
+<!-- Slide 2: Enter Name -->
+<div class="slide" id="slide2">
+  <p>Enter your name:</p>
+  <input type="text" id="nameInput" placeholder="Ashu">
+  <br>
+  <button onclick="submitName()">Submit</button>
+</div>
+
+<!-- Slide 3: Countdown 15 Days -->
+<div class="slide" id="slide3">
+  <h1 id="greet"></h1>
+  <p>✨ 15 Days Left for your Birthday 🎂✨</p>
+  <p>Click below for a surprise 🎈</p>
+  <button onclick="nextSlide(4)">Click Here 🎈</button>
+</div>
+
+<!-- Slide 4: Balloons + Sparkles -->
+<div class="slide" id="slide4">
+  <h1>Happy Birthday Ashu! 🥰</h1>
+  <div id="balloons">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616406.png" style="left:30%;">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616407.png" style="left:60%;">
+  </div>
+</div>
+
+<!-- Slide 5: Secret Romantic Message -->
+<div class="slide" id="slide5">
+  <h1>💖 Surprise 💖</h1>
+  <p>Every day I think of you… and counting 15 more days makes me even more excited 🥰</p>
+  <p>Can't wait to celebrate YOU ❤️</p>
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+
+/* Slide 1: Heart tap */
+document.getElementById("heart").addEventListener("click", ()=>{
+  nextSlide(2);
+});
+
+/* Go to next slide */
+function nextSlide(n){
+  slides.forEach(s=>s.style.display="none");
+  document.getElementById("slide"+n).style.display="block";
+  if(n===4) createStars();
+}
+
+/* Submit name */
+function submitName(){
+  const name = document.getElementById("nameInput").value || "Ashu";
+  document.getElementById("greet").innerText = `Hello ${name} ❤️`;
+  nextSlide(3);
+}
+
+/* Create small stars on Slide 4 for sparkle effect */
+function createStars(){
+  const slide = document.getElementById("slide4");
+  for(let i=0;i<30;i++){
+    const star = document.createElement("div");
+    star.className="star";
+    star.style.top = Math.random()*100 + "%";
+    star.style.left = Math.random()*100 + "%";
+    star.style.width = star.style.height = (Math.random()*5+3)+"px";
+    slide.appendChild(star);
+  }
+}
+</script>
+
+</body>
+</html>
